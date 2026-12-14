@@ -28,7 +28,7 @@ import re
 import shutil
 import sys
 from pathlib import Path
-from urllib.parse import quote  # noqa: F401
+from urllib.parse import quote, urlsplit  # noqa: F401
 
 BASE = Path(__file__).resolve().parents[1]
 DATA = BASE / "data"
@@ -145,6 +145,11 @@ def absolute_url(base_url: str, path: str) -> str:
     if re.match(r"^https?://", path):
         return path
     return base_url.rstrip("/") + "/" + path.lstrip("/")
+
+
+def site_root_path(site: dict) -> str:
+    path = urlsplit(str(site["baseUrl"])).path.strip("/")
+    return f"/{path}/" if path else "/"
 
 
 def static_src(path: str, root: str) -> str:
@@ -1203,7 +1208,7 @@ def main() -> int:
         content_path=SRC / "pages" / "404.html",
         output_path="404.html",
         robots="noindex",
-        root="/",
+        root=site_root_path(site),
     )
 
     build_config(site)
