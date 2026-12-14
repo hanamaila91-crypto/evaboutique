@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="ph-title">
+  <title id="ph-title">صورة توضيحية مؤقتة — بوتيك ايڤا</title>
+  <defs>
+    <linearGradient id="ph-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7F0E9"/>
+      <stop offset="1" stop-color="#EEDDD7"/>
+    </linearGradient>
+    <linearGradient id="ph-rose" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C98F94"/>
+      <stop offset="1" stop-color="#8F555F"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#ph-bg)"/>
+  <circle cx="650" cy="220" r="190" fill="#EAD6D0" opacity=".7"/>
+  <circle cx="130" cy="840" r="150" fill="#E3D4C3" opacity=".55"/>
+  <g fill="none" stroke="url(#ph-rose)" stroke-linecap="round" opacity=".85">
+    <path d="M330 560 v280 M330 560 250 350 M330 560 410 350" stroke-width="16"/>
+    <path d="M250 350 q80 -70 160 0" stroke-width="16"/>
+    <path d="M330 560 q-90 30 -120 130" stroke-width="12" opacity=".6"/>
+    <path d="M330 560 q90 30 120 130" stroke-width="12" opacity=".6"/>
+  </g>
+  <text x="400" y="915" fill="#7C3E4B" font-family="Georgia, 'Times New Roman', serif" font-size="34" letter-spacing="8" text-anchor="middle">EVA BOUTIQUE</text>
+</svg>

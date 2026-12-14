@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{PAGE_TITLE}}</title>
+  <meta name="description" content="{{PAGE_DESCRIPTION}}">
+  <meta name="theme-color" content="#4A2833">
+  {{ROBOTS_META}}
+  <link rel="canonical" href="{{CANONICAL}}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="بوتيك ايڤا Eva Boutique">
+  <meta property="og:locale" content="ar_LY">
+  <meta property="og:title" content="{{PAGE_TITLE}}">
+  <meta property="og:description" content="{{PAGE_DESCRIPTION}}">
+  <meta property="og:url" content="{{CANONICAL}}">
+  <meta property="og:image" content="{{OG_IMAGE}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{{ROOT}}assets/img/facebook-profile.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ROOT}}assets/css/styles.css">
+  <script defer src="{{ROOT}}assets/js/config.js"></script>
+  <script defer src="{{ROOT}}assets/js/site.js"></script>
+</head>
+<body>
+  {{HEADER}}
+  <main id="main">
+    <article class="page-section">
+      <div class="container narrow">
+        <nav class="breadcrumb" aria-label="مسار التنقل">
+          <ol>
+            <li><a href="{{ROOT}}index.html">الرئيسية</a></li>
+            <li aria-current="page">{{PAGE_HEADING}}</li>
+          </ol>
+        </nav>
+        <h1>{{PAGE_HEADING}}</h1>
+        <p class="page-updated">آخر تحديث: {{UPDATED}}</p>
+        <div class="prose">
+          {{CONTENT}}
+        </div>
+      </div>
+    </article>
+  </main>
+  {{FOOTER}}
+</body>
+</html>

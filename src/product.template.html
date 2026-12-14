@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{PAGE_TITLE}}</title>
+  <meta name="description" content="{{PAGE_DESCRIPTION}}">
+  <meta name="theme-color" content="#4A2833">
+  <link rel="canonical" href="{{CANONICAL}}">
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="بوتيك ايڤا Eva Boutique">
+  <meta property="og:locale" content="ar_LY">
+  <meta property="og:title" content="{{PAGE_TITLE}}">
+  <meta property="og:description" content="{{PAGE_DESCRIPTION}}">
+  <meta property="og:url" content="{{CANONICAL}}">
+  <meta property="og:image" content="{{OG_IMAGE}}">
+  <meta property="og:image:alt" content="{{OG_IMAGE_ALT}}">
+  <meta property="product:price:amount" content="{{PRICE_RAW}}">
+  <meta property="product:price:currency" content="{{CURRENCY_CODE}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{PAGE_TITLE}}">
+  <meta name="twitter:description" content="{{PAGE_DESCRIPTION}}">
+  <meta name="twitter:image" content="{{OG_IMAGE}}">
+  {{JSON_LD}}
+  <link rel="icon" href="{{ROOT}}assets/img/facebook-profile.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ROOT}}assets/css/styles.css">
+  <script defer src="{{ROOT}}assets/js/config.js"></script>
+  <script defer src="{{ROOT}}assets/js/site.js"></script>
+  <script defer src="{{ROOT}}assets/js/booking.js"></script>
+</head>
+<body class="product-page">
+  {{HEADER}}
+  <main id="main">
+    <article class="product-section" aria-labelledby="product-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسار التنقل">
+          <ol>
+            <li><a href="{{ROOT}}index.html">الرئيسية</a></li>
+            <li><a href="{{ROOT}}index.html#products">المنتجات</a></li>
+            <li aria-current="page">{{PRODUCT_NAME}}</li>
+          </ol>
+        </nav>
+
+        <div class="product-layout">
+          <div class="product-gallery">
+            <div class="gallery-main">
+              <img id="gallery-main-img" src="{{MAIN_IMAGE}}" alt="{{MAIN_IMAGE_ALT}}" width="800" height="1000" fetchpriority="high">
+              {{BADGE_HTML}}
+            </div>
+            <div class="gallery-thumbs" role="group" aria-label="صور المنتج">
+              {{GALLERY_THUMBS}}
+            </div>
+          </div>
+
+          <div class="product-info">
+            <p class="eyebrow">بوتيك ايڤا Eva Boutique</p>
+            <h1 id="product-title">{{PRODUCT_NAME}}</h1>
+            <p class="price price-lg">{{PRICE}} <span>{{CURRENCY}}</span></p>
+            <p class="lead">{{SHORT_DESCRIPTION}}</p>
+
+            <p class="stock stock--{{AVAILABILITY_CLASS}}">
+              <span class="stock-dot" aria-hidden="true"></span>{{AVAILABILITY_LABEL}}
+            </p>
+            <p class="stock-note">{{AVAILABILITY_NOTE}}</p>
+
+            <dl class="spec-list">
+              <div>
+                <dt>المقاسات المتوفرة</dt>
+                <dd>{{SIZES_TEXT}}</dd>
+              </div>
+              <div>
+                <dt>الألوان المتوفرة</dt>
+                <dd class="colors-value">{{COLORS_HTML}}<span>{{COLOR_NAMES}}</span></dd>
+              </div>
+              <div>
+                <dt>رمز القطعة</dt>
+                <dd><span dir="ltr">{{SKU}}</span></dd>
+              </div>
+            </dl>
+
+            <div class="product-actions">
+              {{PRIMARY_CTA}}
+              <button class="btn btn-ghost copy-link" type="button" data-copy-link>نسخ رابط المنتج</button>
+            </div>
+            <p class="copy-feedback" id="copy-feedback" role="status"></p>
+            <p class="microcopy">{{MICROCOPY}}</p>
+
+            <details class="accordion">
+              <summary>تفاصيل إضافية<span class="accordion-icon" aria-hidden="true">+</span></summary>
+              <ul>
+                {{DETAILS_ITEMS}}
+              </ul>
+            </details>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    {{BOOKING_SECTION}}
+  </main>
+
+  {{MOBILE_CTA}}
+  {{FOOTER}}
+</body>
+</html>

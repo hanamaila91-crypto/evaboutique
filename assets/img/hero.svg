@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1200" role="img" aria-labelledby="hero-art-title">
+  <title id="hero-art-title">لوحة تجريدية بألوان وردية ورمادية هادئة تعبّر عن هوية EVA Boutique</title>
+  <defs>
+    <linearGradient id="hero-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7F0E9"/>
+      <stop offset="1" stop-color="#EEDDD7"/>
+    </linearGradient>
+    <linearGradient id="hero-rose" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C98F94"/>
+      <stop offset="1" stop-color="#8F555F"/>
+    </linearGradient>
+    <linearGradient id="hero-sand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D9C3AC"/>
+      <stop offset="1" stop-color="#AC8E74"/>
+    </linearGradient>
+    <clipPath id="hero-clip"><rect width="1000" height="1200"/></clipPath>
+    <filter id="hero-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#hero-clip)">
+    <rect width="1000" height="1200" fill="url(#hero-bg)"/>
+    <circle cx="820" cy="260" r="255" fill="#EAD6D0" opacity=".75"/>
+    <circle cx="170" cy="960" r="190" fill="#E3D4C3" opacity=".55"/>
+    <path d="M115 1000 V500 a385 385 0 0 1 770 0 V1000 Z" fill="#E5D3C6" opacity=".85"/>
+    <path d="M205 1000 V520 a295 295 0 0 1 590 0 V1000 Z" fill="#DDBCB8" opacity=".6"/>
+    <g fill="none" stroke="url(#hero-rose)" stroke-linecap="round">
+      <path d="M470 280 C 270 500 650 650 430 850 C 340 930 430 1010 590 1080" stroke-width="155" opacity=".9"/>
+      <path d="M560 260 C 390 500 760 650 550 855 C 480 930 550 1010 690 1075" stroke-width="38" opacity=".45"/>
+      <path d="M380 300 C 230 520 560 690 350 900" stroke-width="7" opacity=".5"/>
+    </g>
+    <g fill="none" stroke="url(#hero-sand)" stroke-linecap="round">
+      <path d="M690 330 C 800 470 690 590 780 740" stroke-width="26" opacity=".55"/>
+      <path d="M250 380 C 170 500 260 610 190 730" stroke-width="14" opacity=".45"/>
+    </g>
+    <circle cx="735" cy="830" r="120" fill="none" stroke="#8F5B5E" stroke-width="1.4" opacity=".35"/>
+    <circle cx="735" cy="830" r="72" fill="#8F5B5E" opacity=".08"/>
+    <rect width="1000" height="1200" filter="url(#hero-grain)" opacity=".05" style="mix-blend-mode:multiply"/>
+  </g>
+  <rect x="34" y="34" width="932" height="1132" fill="none" stroke="#8F5B5E" stroke-width="1" opacity=".25"/>
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#6E434C">
+    <text x="78" y="105" font-size="34" letter-spacing="9">EVA</text>
+    <text x="78" y="130" font-size="9.5" letter-spacing="5.4">BOUTIQUE</text>
+    <line x1="78" y1="150" x2="225" y2="150" stroke="#8F5B5E" stroke-width="1" opacity=".4"/>
+    <text x="78" y="1145" font-size="9" letter-spacing="4">EVA BOUTIQUE — SELECTED PIECES</text>
+    <text x="922" y="1145" font-size="9" letter-spacing="3" text-anchor="end">TRIPOLI</text>
+  </g>
+</svg>

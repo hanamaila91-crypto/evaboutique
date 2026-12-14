@@ -1,0 +1,18 @@
+{
+  "storeName": "بوتيك ايڤا Eva Boutique",
+  "tagline": "تشكيلة مميزة من الملابس النسائية",
+  "description": "نقدم تشكيلة مميزة من الملابس النسائية بأسعار وتصميم مناسب للجميع مع توفر خدمة توصيل لجميع مدن ليبيا",
+  "baseUrl": "https://evaboutique.example",
+  "currency": "د.ل",
+  "currencyCode": "LYD",
+  "currencyName": "الدينار الليبي",
+  "locale": "ar-LY",
+  "phoneDisplay": "0945147571",
+  "facebook": "https://www.facebook.com/share/1G9yz6ov27/?mibextid=wwXIfr",
+  "location": "طرابلس، ليبيا",
+  "hours": "يومياً من 10 صباحاً إلى 10 مساءً",
+  "bookingEndpoint": "https://script.google.com/macros/s/AKfycbxaNM5keVjJpNC343F5wh6nJsPI07kYyPkq06L11slc5WglEjo4CJeVLlHR4UlQFsNaJw/exec",
+  "catalogEndpoint": "https://script.google.com/macros/s/AKfycbxaNM5keVjJpNC343F5wh6nJsPI07kYyPkq06L11slc5WglEjo4CJeVLlHR4UlQFsNaJw/exec",
+  "demoMode": false,
+  "announcement": "احجزي الآن • تأكيد سريع عبر الهاتف • توصيل لكل المدن"
+}
