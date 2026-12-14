@@ -28,6 +28,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 errors: list[str] = []
 warnings: list[str] = []
+SITE_BASE_PATH = ""
 
 
 def error(message: str) -> None:
@@ -163,6 +164,10 @@ def resolve_link(page: Path, href: str) -> tuple[Path | None, str]:
     if not path:
         return page.resolve(), parsed.fragment
     if path.startswith("/"):
+        if SITE_BASE_PATH and (
+            path == SITE_BASE_PATH or path.startswith(SITE_BASE_PATH + "/")
+        ):
+            path = path[len(SITE_BASE_PATH) :] or "/"
         target = BASE / path.lstrip("/")
     else:
         target = page.parent / path
@@ -177,8 +182,38 @@ def resolve_asset(page: Path, ref: str) -> Path:
     """Resolve an asset reference, including root-relative paths used by 404.html."""
     path = unquote(ref)
     if path.startswith("/"):
+        if SITE_BASE_PATH and (
+            path == SITE_BASE_PATH or path.startswith(SITE_BASE_PATH + "/")
+        ):
+            path = path[len(SITE_BASE_PATH) :] or "/"
         return (BASE / path.lstrip("/")).resolve()
     return (page.parent / path).resolve()
+
+
+def check_base_path_refs(page: Path) -> None:
+    if not SITE_BASE_PATH:
+        return
+    expected_root = SITE_BASE_PATH + "/"
+    parser = get_info(page)
+    for tag, attrs in parser.tags:
+        attr = (
+            "src"
+            if tag in ("img", "script")
+            else "href"
+            if tag in ("a", "link")
+            else ""
+        )
+        ref = attrs.get(attr, "").strip() if attr else ""
+        parsed = urlsplit(ref)
+        if parsed.scheme or parsed.netloc:
+            continue
+        path = parsed.path
+        if (
+            path.startswith("/")
+            and not path.startswith("//")
+            and not path.startswith(expected_root)
+        ):
+            error(f"{page.relative_to(BASE)}: المسار لا يحترم بادئة الموقع {expected_root} → {ref}")
 
 
 def check_internal_links(page: Path, parser: PageParser) -> None:
@@ -431,9 +466,11 @@ def check_sitemap(base_url: str, products: list[dict]) -> None:
 
 
 def main() -> int:
+    global SITE_BASE_PATH
     site = json.loads((DATA / "site.json").read_text(encoding="utf-8"))
     products = json.loads((DATA / "products.json").read_text(encoding="utf-8"))
     base_url = site["baseUrl"].rstrip("/")
+    SITE_BASE_PATH = urlsplit(base_url).path.rstrip("/")
 
     home = BASE / "index.html"
     check_page(home)
@@ -450,6 +487,7 @@ def main() -> int:
     check_page(BASE / "privacy.html")
     check_page(BASE / "accessibility.html")
     check_page(BASE / "404.html")
+    check_base_path_refs(BASE / "404.html")
     check_page(BASE / "product.html")
     if "noindex" not in (BASE / "404.html").read_text(encoding="utf-8"):
         error("صفحة 404 يجب أن تحتوي noindex.")
